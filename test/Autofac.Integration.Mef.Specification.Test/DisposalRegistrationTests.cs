@@ -5,7 +5,7 @@ using System.ComponentModel.Composition;
 using System.ComponentModel.Composition.Hosting;
 using Autofac.Util;
 
-namespace Autofac.Integration.Mef.Test;
+namespace Autofac.Integration.Mef.Specification.Test;
 
 public class DisposalRegistrationTests
 {

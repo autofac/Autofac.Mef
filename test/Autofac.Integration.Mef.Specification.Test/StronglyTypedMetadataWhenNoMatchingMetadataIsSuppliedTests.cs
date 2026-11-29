@@ -4,9 +4,9 @@
 using System.ComponentModel.Composition;
 using Autofac.Core;
 using Autofac.Features.Metadata;
-using Autofac.Integration.Mef.Test.TestTypes;
+using Autofac.Integration.Mef.Specification.Test.TestTypes;
 
-namespace Autofac.Integration.Mef.Test;
+namespace Autofac.Integration.Mef.Specification.Test;
 
 public class StronglyTypedMetadataWhenNoMatchingMetadataIsSuppliedTests
 {

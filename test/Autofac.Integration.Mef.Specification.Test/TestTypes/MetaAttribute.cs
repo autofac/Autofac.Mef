@@ -3,7 +3,7 @@
 
 using System.ComponentModel.Composition;
 
-namespace Autofac.Integration.Mef.Test.TestTypes;
+namespace Autofac.Integration.Mef.Specification.Test.TestTypes;
 
 [MetadataAttribute]
 [AttributeUsage(AttributeTargets.Class)]

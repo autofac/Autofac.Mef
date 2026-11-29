@@ -5,9 +5,9 @@ using System.ComponentModel.Composition;
 using System.ComponentModel.Composition.Hosting;
 using System.Reflection;
 using Autofac.Features.Metadata;
-using Autofac.Integration.Mef.Test.TestTypes;
+using Autofac.Integration.Mef.Specification.Test.TestTypes;
 
-namespace Autofac.Integration.Mef.Test;
+namespace Autofac.Integration.Mef.Specification.Test;
 
 public class LifetimeScenariosTests
 {

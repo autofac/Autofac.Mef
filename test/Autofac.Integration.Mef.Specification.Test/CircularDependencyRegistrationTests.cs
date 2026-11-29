@@ -4,7 +4,7 @@
 using System.ComponentModel.Composition;
 using System.ComponentModel.Composition.Hosting;
 
-namespace Autofac.Integration.Mef.Test;
+namespace Autofac.Integration.Mef.Specification.Test;
 
 public class CircularDependencyRegistrationTests
 {

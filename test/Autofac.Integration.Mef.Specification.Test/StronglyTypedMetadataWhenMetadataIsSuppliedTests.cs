@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using Autofac.Features.Metadata;
-using Autofac.Integration.Mef.Test.TestTypes;
+using Autofac.Integration.Mef.Specification.Test.TestTypes;
 
-namespace Autofac.Integration.Mef.Test;
+namespace Autofac.Integration.Mef.Specification.Test;
 
 public class StronglyTypedMetadataWhenMetadataIsSuppliedTests
 {
