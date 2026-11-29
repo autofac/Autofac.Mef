@@ -12,7 +12,7 @@ namespace Autofac.Integration.Mef.Specification.Test;
 public class MetadataRegistrationTests
 {
     [Fact]
-    public void WithMetadata_InterfaceBasedMetadata_SupportLazyWithMetadata()
+    public void InterfaceBasedMetadataSupportsLazyWithMetadata()
     {
         var builder = new ContainerBuilder();
         builder.RegisterMetadataRegistrationSources();
@@ -27,7 +27,7 @@ public class MetadataRegistrationTests
     }
 
     [Fact]
-    public void WithMetadata_InterfaceBasedMetadata_SupportMeta()
+    public void InterfaceBasedMetadataSupportsMeta()
     {
         var builder = new ContainerBuilder();
         builder.RegisterMetadataRegistrationSources();

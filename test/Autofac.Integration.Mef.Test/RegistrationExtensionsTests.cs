@@ -6,7 +6,7 @@ namespace Autofac.Integration.Mef.Test;
 public class RegistrationExtensionsTests
 {
     [Fact]
-    public void RegisterMetadataRegistrationSources_WhenContainerBuilt_AddsStronglyTypedMetaRegistrationSource()
+    public void RegisterMetadataRegistrationSources_StronglyTypedMetadataSource()
     {
         var builder = new ContainerBuilder();
         builder.RegisterMetadataRegistrationSources();
@@ -19,7 +19,7 @@ public class RegistrationExtensionsTests
     }
 
     [Fact]
-    public void RegisterMetadataRegistrationSources_WhenContainerBuilt_AddsLazyWithMetadataRegistrationSource()
+    public void RegisterMetadataRegistrationSources_LazyWithMetadataSource()
     {
         var builder = new ContainerBuilder();
         builder.RegisterMetadataRegistrationSources();

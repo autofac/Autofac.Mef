@@ -9,7 +9,7 @@ namespace Autofac.Integration.Mef.Specification.Test;
 public class GenericExportRegistrationTests
 {
     [Fact]
-    public void RegisterComposablePartCatalog_GenericExport()
+    public void RegisterComposablePartCatalogResolvesGenericExport()
     {
         var container = RegisterTypeCatalogContaining(typeof(IT1), typeof(ITest<>), typeof(Test));
         var b = container.Resolve<ITest<IT1>>();
@@ -18,7 +18,7 @@ public class GenericExportRegistrationTests
     }
 
     [Fact(Skip = "Issue #4")]
-    public void RegisterComposablePartCatalog_OpenGeneric()
+    public void RegisterComposablePartCatalogResolvesOpenGenericExport()
     {
         // Autofac.Core.Registration.ComponentNotRegisteredException:
         // The requested service 'ContractName=Autofac.Integration.Mef.Test.GenericExportRegistrationTests+OpenGenericExport(Autofac.Integration.Mef.Test.GenericExportRegistrationTests+SimpleType)' has not been registered.
