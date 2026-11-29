@@ -12,6 +12,29 @@ namespace Autofac.Integration.Mef.Specification.Test;
 public class MetadataRegistrationTests
 {
     [Fact]
+    public void ExcludesExportsWithoutRequiredMetadata()
+    {
+        var builder = new ContainerBuilder();
+        using var catalog = new TypeCatalog(typeof(RequiresMetadataAllowsDefault), typeof(HasNoMetadata));
+        builder.RegisterComposablePartCatalog(catalog);
+        var container = builder.Build();
+        var rm = container.Resolve<RequiresMetadataAllowsDefault>();
+        Assert.Null(rm.Dependency);
+    }
+
+    [Fact]
+    public void IncludesExportsWithRequiredMetadata()
+    {
+        var builder = new ContainerBuilder();
+        builder.RegisterMetadataRegistrationSources();
+        using var catalog = new TypeCatalog(typeof(RequiresMetadata), typeof(HasMetadata));
+        builder.RegisterComposablePartCatalog(catalog);
+        var container = builder.Build();
+        var rm = container.Resolve<RequiresMetadata>();
+        Assert.NotNull(rm.Dependency);
+    }
+
+    [Fact]
     public void InterfaceBasedMetadataSupportsLazyWithMetadata()
     {
         var builder = new ContainerBuilder();
@@ -42,26 +65,16 @@ public class MetadataRegistrationTests
     }
 
     [Fact]
-    public void ExcludesExportsWithoutRequiredMetadata()
+    public void SetsMultipleExportsToZeroOrMoreCardinalityImports()
     {
         var builder = new ContainerBuilder();
-        using var catalog = new TypeCatalog(typeof(RequiresMetadataAllowsDefault), typeof(HasNoMetadata));
+        using var catalog = new TypeCatalog(
+            typeof(ImportsMany), typeof(HasMetadata), typeof(HasNoMetadata));
         builder.RegisterComposablePartCatalog(catalog);
         var container = builder.Build();
-        var rm = container.Resolve<RequiresMetadataAllowsDefault>();
-        Assert.Null(rm.Dependency);
-    }
-
-    [Fact]
-    public void IncludesExportsWithRequiredMetadata()
-    {
-        var builder = new ContainerBuilder();
-        builder.RegisterMetadataRegistrationSources();
-        using var catalog = new TypeCatalog(typeof(RequiresMetadata), typeof(HasMetadata));
-        builder.RegisterComposablePartCatalog(catalog);
-        var container = builder.Build();
-        var rm = container.Resolve<RequiresMetadata>();
-        Assert.NotNull(rm.Dependency);
+        var rm = container.Resolve<ImportsMany>();
+        Assert.NotNull(rm.Dependencies);
+        Assert.Equal(2, rm.Dependencies.Count);
     }
 
     [Fact]
@@ -81,19 +94,6 @@ public class MetadataRegistrationTests
         var rm = container.Resolve<RequiresMetadata>();
         Assert.NotNull(rm.Dependency);
         Assert.Equal("Hello", rm.Dependency.Value);
-    }
-
-    [Fact]
-    public void SetsMultipleExportsToZeroOrMoreCardinalityImports()
-    {
-        var builder = new ContainerBuilder();
-        using var catalog = new TypeCatalog(
-            typeof(ImportsMany), typeof(HasMetadata), typeof(HasNoMetadata));
-        builder.RegisterComposablePartCatalog(catalog);
-        var container = builder.Build();
-        var rm = container.Resolve<ImportsMany>();
-        Assert.NotNull(rm.Dependencies);
-        Assert.Equal(2, rm.Dependencies.Count);
     }
 
     [SuppressMessage("CA1034", "CA1034", Justification = "Metadata classes must be public for MEF.")]

@@ -67,14 +67,6 @@ public class LazyWithMetadataWhenMetadataIsSuppliedTests
     }
 
     [Fact]
-    public void InstanceShouldNotBeCreatedWithSingle()
-    {
-        var serviceConsumer = _container.Resolve<SingleServiceConsumer>();
-        Assert.NotNull(serviceConsumer.Service);
-        Assert.False(serviceConsumer.Service.IsValueCreated);
-    }
-
-    [Fact]
     public void InstanceShouldNotBeCreatedWhenPullingDirectly()
     {
         var service = _container.Resolve<Lazy<IService, INameMetadata>>();
@@ -89,6 +81,14 @@ public class LazyWithMetadataWhenMetadataIsSuppliedTests
         var service = l.First();
         Assert.NotNull(service);
         Assert.False(service.IsValueCreated);
+    }
+
+    [Fact]
+    public void InstanceShouldNotBeCreatedWithSingle()
+    {
+        var serviceConsumer = _container.Resolve<SingleServiceConsumer>();
+        Assert.NotNull(serviceConsumer.Service);
+        Assert.False(serviceConsumer.Service.IsValueCreated);
     }
 
     [Fact]

@@ -9,37 +9,6 @@ namespace Autofac.Integration.Mef.Specification.Test;
 public class CircularDependencyRegistrationTests
 {
     [Fact]
-    public void HandlesLazyMefNonPrerequisiteCircularity1()
-    {
-        var container = RegisterTypeCatalogContaining(typeof(LazyCircularA), typeof(LazyCircularB));
-        var a = container.Resolve<LazyCircularA>();
-        Assert.NotNull(a);
-        Assert.NotNull(a.B);
-        Assert.NotNull(a.B.Value);
-        Assert.NotNull(a.B.Value.A);
-        Assert.Same(a, a.B.Value.A.Value);
-    }
-
-    [Fact]
-    public void HandlesLazyMefNonPrerequisiteCircularity2()
-    {
-        var container = RegisterTypeCatalogContaining(typeof(LazyCircularA), typeof(LazyCircularB));
-        var b = container.Resolve<LazyCircularB>();
-        Assert.NotNull(b);
-        Assert.NotNull(b.A);
-        Assert.Same(b, b.A.Value.B.Value);
-    }
-
-    private static IContainer RegisterTypeCatalogContaining(params Type[] types)
-    {
-        var builder = new ContainerBuilder();
-        using var catalog = new TypeCatalog(types);
-        builder.RegisterComposablePartCatalog(catalog);
-        var container = builder.Build();
-        return container;
-    }
-
-    [Fact]
     public void HandlesEagerMefNonPrerequisiteCircularity1()
     {
         var container = RegisterTypeCatalogContaining(typeof(EagerCircularA), typeof(EagerCircularB));
@@ -61,6 +30,37 @@ public class CircularDependencyRegistrationTests
         Assert.NotNull(b.A.B);
         Assert.Same(b, b.A.B);
         Assert.Same(b.A, b.A.B.A);
+    }
+
+    private static IContainer RegisterTypeCatalogContaining(params Type[] types)
+    {
+        var builder = new ContainerBuilder();
+        using var catalog = new TypeCatalog(types);
+        builder.RegisterComposablePartCatalog(catalog);
+        var container = builder.Build();
+        return container;
+    }
+
+    [Fact]
+    public void HandlesLazyMefNonPrerequisiteCircularity1()
+    {
+        var container = RegisterTypeCatalogContaining(typeof(LazyCircularA), typeof(LazyCircularB));
+        var a = container.Resolve<LazyCircularA>();
+        Assert.NotNull(a);
+        Assert.NotNull(a.B);
+        Assert.NotNull(a.B.Value);
+        Assert.NotNull(a.B.Value.A);
+        Assert.Same(a, a.B.Value.A.Value);
+    }
+
+    [Fact]
+    public void HandlesLazyMefNonPrerequisiteCircularity2()
+    {
+        var container = RegisterTypeCatalogContaining(typeof(LazyCircularA), typeof(LazyCircularB));
+        var b = container.Resolve<LazyCircularB>();
+        Assert.NotNull(b);
+        Assert.NotNull(b.A);
+        Assert.Same(b, b.A.Value.B.Value);
     }
 
     [Export]

@@ -11,6 +11,42 @@ namespace Autofac.Integration.Mef.Specification.Test;
 public class DynamicTypeExportRegistrationTests
 {
     [Fact]
+    public void DuplicateConstructorDependencyImportUsingAttribute()
+    {
+        var builder = new ContainerBuilder();
+        using var catalog = new TypeCatalog(typeof(ImportsDuplicateAutofacDependency));
+        builder.RegisterComposablePartCatalog(catalog);
+        foreach (var type in Assembly.GetExecutingAssembly().GetTypes().Where(type =>
+            Attribute.GetCustomAttribute(type, typeof(ExportFromAutofacAttribute)) != null))
+        {
+            builder.RegisterType(type).Exported(x => x.As(type));
+        }
+
+        var container = builder.Build();
+        var resolved = container.Resolve<ImportsDuplicateAutofacDependency>();
+        Assert.NotNull(resolved.First);
+        Assert.NotNull(resolved.Second);
+    }
+
+    [Fact]
+    public void DuplicateConstructorDependencyImportUsingInterface()
+    {
+        var builder = new ContainerBuilder();
+        using var catalog = new TypeCatalog(typeof(ImportsDuplicateAutofacDependency));
+        builder.RegisterComposablePartCatalog(catalog);
+        foreach (var type in Assembly.GetExecutingAssembly().GetTypes().Where(type =>
+            typeof(IAutofacDependency).IsAssignableFrom(type) && !type.IsInterface))
+        {
+            builder.RegisterType(type).Exported(x => x.As(type));
+        }
+
+        var container = builder.Build();
+        var resolved = container.Resolve<ImportsDuplicateAutofacDependency>();
+        Assert.NotNull(resolved.First);
+        Assert.NotNull(resolved.Second);
+    }
+
+    [Fact]
     public void ImportManyFromAutofacExports()
     {
         var builder = new ContainerBuilder();
@@ -49,58 +85,6 @@ public class DynamicTypeExportRegistrationTests
     }
 
     [Fact]
-    public void RestrictsExportsBasedOnValueType()
-    {
-        var builder = new ContainerBuilder();
-        const string N = "name";
-        foreach (var type in Assembly.GetExecutingAssembly().GetTypes().Where(type =>
-            Attribute.GetCustomAttribute(type, typeof(ExportFromAutofacAttribute)) != null))
-        {
-            builder.RegisterType(type).Exported(x => x.AsNamed(type, N));
-        }
-
-        var container = builder.Build();
-        var exports = container.ResolveExports<IAutofacDependency>(N);
-        Assert.Empty(exports);
-    }
-
-    [Fact]
-    public void DuplicateConstructorDependencyImportUsingAttribute()
-    {
-        var builder = new ContainerBuilder();
-        using var catalog = new TypeCatalog(typeof(ImportsDuplicateAutofacDependency));
-        builder.RegisterComposablePartCatalog(catalog);
-        foreach (var type in Assembly.GetExecutingAssembly().GetTypes().Where(type =>
-            Attribute.GetCustomAttribute(type, typeof(ExportFromAutofacAttribute)) != null))
-        {
-            builder.RegisterType(type).Exported(x => x.As(type));
-        }
-
-        var container = builder.Build();
-        var resolved = container.Resolve<ImportsDuplicateAutofacDependency>();
-        Assert.NotNull(resolved.First);
-        Assert.NotNull(resolved.Second);
-    }
-
-    [Fact]
-    public void DuplicateConstructorDependencyImportUsingInterface()
-    {
-        var builder = new ContainerBuilder();
-        using var catalog = new TypeCatalog(typeof(ImportsDuplicateAutofacDependency));
-        builder.RegisterComposablePartCatalog(catalog);
-        foreach (var type in Assembly.GetExecutingAssembly().GetTypes().Where(type =>
-            typeof(IAutofacDependency).IsAssignableFrom(type) && !type.IsInterface))
-        {
-            builder.RegisterType(type).Exported(x => x.As(type));
-        }
-
-        var container = builder.Build();
-        var resolved = container.Resolve<ImportsDuplicateAutofacDependency>();
-        Assert.NotNull(resolved.First);
-        Assert.NotNull(resolved.Second);
-    }
-
-    [Fact]
     public void MixedDependencyConstructorDependencyImport()
     {
         var builder = new ContainerBuilder();
@@ -116,6 +100,22 @@ public class DynamicTypeExportRegistrationTests
         var resolved = container.Resolve<ImportsMixedAutofacMefDependency>();
         Assert.NotNull(resolved.First);
         Assert.NotNull(resolved.Second);
+    }
+
+    [Fact]
+    public void RestrictsExportsBasedOnValueType()
+    {
+        var builder = new ContainerBuilder();
+        const string N = "name";
+        foreach (var type in Assembly.GetExecutingAssembly().GetTypes().Where(type =>
+            Attribute.GetCustomAttribute(type, typeof(ExportFromAutofacAttribute)) != null))
+        {
+            builder.RegisterType(type).Exported(x => x.AsNamed(type, N));
+        }
+
+        var container = builder.Build();
+        var exports = container.ResolveExports<IAutofacDependency>(N);
+        Assert.Empty(exports);
     }
 
     private interface IAutofacDependency

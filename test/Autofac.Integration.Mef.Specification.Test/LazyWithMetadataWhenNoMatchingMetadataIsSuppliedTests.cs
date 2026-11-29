@@ -20,17 +20,17 @@ public class LazyWithMetadataWhenNoMatchingMetadataIsSuppliedTests
     }
 
     [Fact]
+    public void ResolvingStronglyTypedMetadataWithDefaultValueProvidesDefault()
+    {
+        var m = _container.Resolve<Lazy<object, IMetaWithDefault>>();
+        Assert.Equal(42, m.Metadata.TheInt);
+    }
+
+    [Fact]
     public void ResolvingStronglyTypedMetadataWithoutDefaultValueThrowsException()
     {
         var dx = Assert.Throws<DependencyResolutionException>(() => _container.Resolve<Lazy<object, IMeta>>());
 
         Assert.IsType<CompositionContractMismatchException>(dx.InnerException);
-    }
-
-    [Fact]
-    public void ResolvingStronglyTypedMetadataWithDefaultValueProvidesDefault()
-    {
-        var m = _container.Resolve<Lazy<object, IMetaWithDefault>>();
-        Assert.Equal(42, m.Metadata.TheInt);
     }
 }

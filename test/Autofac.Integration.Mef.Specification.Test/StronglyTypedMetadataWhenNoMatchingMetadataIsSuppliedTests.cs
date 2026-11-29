@@ -21,16 +21,16 @@ public class StronglyTypedMetadataWhenNoMatchingMetadataIsSuppliedTests
     }
 
     [Fact]
-    public void ResolvingStronglyTypedMetadataWithoutDefaultValueThrowsException()
-    {
-        var dx = Assert.Throws<DependencyResolutionException>(() => _container.Resolve<Meta<object, IMeta>>());
-        Assert.IsType<CompositionContractMismatchException>(dx.InnerException);
-    }
-
-    [Fact]
     public void ResolvingStronglyTypedMetadataWithDefaultValueProvidesDefault()
     {
         var m = _container.Resolve<Meta<object, IMetaWithDefault>>();
         Assert.Equal(42, m.Metadata.TheInt);
+    }
+
+    [Fact]
+    public void ResolvingStronglyTypedMetadataWithoutDefaultValueThrowsException()
+    {
+        var dx = Assert.Throws<DependencyResolutionException>(() => _container.Resolve<Meta<object, IMeta>>());
+        Assert.IsType<CompositionContractMismatchException>(dx.InnerException);
     }
 }

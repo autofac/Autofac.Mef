@@ -28,16 +28,16 @@ public class StronglyTypedMetadataWhenMetadataIsSuppliedTests
     }
 
     [Fact]
-    public void ValuesProvidedFromMetadataOverrideDefaults()
+    public void ValuesBubbleUpThroughAdapters()
     {
-        var meta = _container.Resolve<Meta<object, IMetaWithDefault>>();
+        var meta = _container.Resolve<Meta<Func<object>, IMeta>>();
         Assert.Equal(SuppliedValue, meta.Metadata.TheInt);
     }
 
     [Fact]
-    public void ValuesBubbleUpThroughAdapters()
+    public void ValuesProvidedFromMetadataOverrideDefaults()
     {
-        var meta = _container.Resolve<Meta<Func<object>, IMeta>>();
+        var meta = _container.Resolve<Meta<object, IMetaWithDefault>>();
         Assert.Equal(SuppliedValue, meta.Metadata.TheInt);
     }
 }

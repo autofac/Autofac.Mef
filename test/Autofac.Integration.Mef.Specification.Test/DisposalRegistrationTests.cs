@@ -10,24 +10,6 @@ namespace Autofac.Integration.Mef.Specification.Test;
 public class DisposalRegistrationTests
 {
     [Fact]
-    public void DefaultLifetimeForMefComponentsIsSingleton()
-    {
-        var builder = new ContainerBuilder();
-        using var catalog = new TypeCatalog(typeof(HasDefaultCreationPolicy));
-        builder.RegisterComposablePartCatalog(catalog);
-        AssertDisposalTrackerIsSingleton(builder);
-    }
-
-    [Fact]
-    public void RespectsSharedCreationPolicy()
-    {
-        var builder = new ContainerBuilder();
-        using var catalog = new TypeCatalog(typeof(HasSharedCreationPolicy));
-        builder.RegisterComposablePartCatalog(catalog);
-        AssertDisposalTrackerIsSingleton(builder);
-    }
-
-    [Fact]
     public void AnyCreationPolicyDefaultsToShared()
     {
         var builder = new ContainerBuilder();
@@ -36,15 +18,13 @@ public class DisposalRegistrationTests
         AssertDisposalTrackerIsSingleton(builder);
     }
 
-    private static void AssertDisposalTrackerIsSingleton(ContainerBuilder builder)
+    [Fact]
+    public void DefaultLifetimeForMefComponentsIsSingleton()
     {
-        var container = builder.Build();
-        var instance1 = container.Resolve<DisposalTracker>();
-        var instance2 = container.Resolve<DisposalTracker>();
-        Assert.Same(instance1, instance2);
-        Assert.False(instance1.IsDisposedPublic);
-        container.Dispose();
-        Assert.True(instance1.IsDisposedPublic);
+        var builder = new ContainerBuilder();
+        using var catalog = new TypeCatalog(typeof(HasDefaultCreationPolicy));
+        builder.RegisterComposablePartCatalog(catalog);
+        AssertDisposalTrackerIsSingleton(builder);
     }
 
     [Fact]
@@ -63,6 +43,26 @@ public class DisposalRegistrationTests
         container.Dispose();
         Assert.True(instance1.IsDisposedPublic);
         Assert.True(instance2.IsDisposedPublic);
+    }
+
+    private static void AssertDisposalTrackerIsSingleton(ContainerBuilder builder)
+    {
+        var container = builder.Build();
+        var instance1 = container.Resolve<DisposalTracker>();
+        var instance2 = container.Resolve<DisposalTracker>();
+        Assert.Same(instance1, instance2);
+        Assert.False(instance1.IsDisposedPublic);
+        container.Dispose();
+        Assert.True(instance1.IsDisposedPublic);
+    }
+
+    [Fact]
+    public void RespectsSharedCreationPolicy()
+    {
+        var builder = new ContainerBuilder();
+        using var catalog = new TypeCatalog(typeof(HasSharedCreationPolicy));
+        builder.RegisterComposablePartCatalog(catalog);
+        AssertDisposalTrackerIsSingleton(builder);
     }
 
     private class DisposalTracker : Disposable

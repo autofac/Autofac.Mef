@@ -6,19 +6,6 @@ namespace Autofac.Integration.Mef.Test;
 public class RegistrationExtensionsTests
 {
     [Fact]
-    public void RegisterMetadataRegistrationSources_StronglyTypedMetadataSource()
-    {
-        var builder = new ContainerBuilder();
-        builder.RegisterMetadataRegistrationSources();
-        var container = builder.Build();
-
-        var stronglyTypedMetaCount = container.ComponentRegistry.Sources
-            .Count(source => source is StronglyTypedMetadataRegistrationSource);
-
-        Assert.Equal(1, stronglyTypedMetaCount);
-    }
-
-    [Fact]
     public void RegisterMetadataRegistrationSources_LazyWithMetadataSource()
     {
         var builder = new ContainerBuilder();
@@ -29,5 +16,18 @@ public class RegistrationExtensionsTests
         source => source is LazyWithMetadataRegistrationSource);
 
         Assert.Equal(1, lazyWithMetadataCount);
+    }
+
+    [Fact]
+    public void RegisterMetadataRegistrationSources_StronglyTypedMetadataSource()
+    {
+        var builder = new ContainerBuilder();
+        builder.RegisterMetadataRegistrationSources();
+        var container = builder.Build();
+
+        var stronglyTypedMetaCount = container.ComponentRegistry.Sources
+            .Count(source => source is StronglyTypedMetadataRegistrationSource);
+
+        Assert.Equal(1, stronglyTypedMetaCount);
     }
 }
